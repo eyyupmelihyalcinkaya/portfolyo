@@ -46,7 +46,7 @@ const translations: Record<Locale, Translations> = {
         "Liseyi Erzincan Fen Lisesi'nde okudum, ardından Akdeniz Üniversitesi Bilgisayar Mühendisliği bölümünü bitirdim.",
         "Şu ana kadar içinde bulunmaktan en çok keyif aldığım proje chat.akdeniz.edu.tr. Ekip arkadaşlarımla birlikte, Türkiye'de bir üniversitenin yerel yapay zekâ sunucusunda inference edilen ilk sohbet asistanını geliştirdik.",
         "Çoğunlukla backend ve sistem optimizasyonu üzerine çalışıyorum, ama kendimi yapay zekâ ile deterministik sistemler arasındaki köprü olarak tanımlıyorum.",
-        "Beşiktaşlıyım; mizahla ve müzikle ilgileniyorum.",
+        "Futbolda Beşiktaşlıyım; mizahla ve müzikle ilgileniyorum.",
       ],
       tools: "Projelerde kullandıklarım",
     },
