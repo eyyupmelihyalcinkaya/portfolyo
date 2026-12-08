@@ -21,7 +21,6 @@ interface Translations {
     stack: string;
   };
   contact: { title: string; email: string; github: string; linkedin: string };
-  footer: { built: string };
 }
 
 const translations: Record<Locale, Translations> = {
@@ -59,7 +58,6 @@ const translations: Record<Locale, Translations> = {
       stack: "Teknolojiler",
     },
     contact: { title: "İletişim", email: "E-posta", github: "GitHub", linkedin: "LinkedIn" },
-    footer: { built: "Next.js ile yazıldı" },
   },
   en: {
     nav: {
@@ -95,7 +93,6 @@ const translations: Record<Locale, Translations> = {
       stack: "Stack",
     },
     contact: { title: "Contact", email: "Email", github: "GitHub", linkedin: "LinkedIn" },
-    footer: { built: "Built with Next.js" },
   },
 };
 
