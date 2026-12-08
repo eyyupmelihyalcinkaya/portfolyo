@@ -6,7 +6,10 @@ export interface Project {
   technologies: string[];
   category: "individual" | "team";
   role: { tr: string; en: string };
-  githubUrl: string;
+  /** Public repository; left out when the code is private. */
+  githubUrl?: string;
+  /** The running system, for projects whose code is not public. */
+  liveUrl?: string;
   repoOwner: string;
   /** Path of an in-site page that explains how the project works. */
   caseStudy?: string;
@@ -81,7 +84,7 @@ export const projects: Project[] = [
     technologies: ["Python", "BeautifulSoup", "Supabase", "SMTP"],
     category: "individual",
     role: { tr: "Kendi projem", en: "My project" },
-    githubUrl: "https://github.com/eyyupmelihyalcinkaya/death-tracking-bot",
+    githubUrl: "https://github.com/eyyupmelihyalcinkaya/belediye-duyuru-takip",
     repoOwner: "eyyupmelihyalcinkaya",
     caseStudy: "/projects/vefat-takip",
   },
@@ -107,7 +110,7 @@ export const projects: Project[] = [
     technologies: ["C#", ".NET", "FastAPI", "RabbitMQ", "Redis", "Qdrant", "PostgreSQL"],
     category: "team",
     role: { tr: "Ekip projesi", en: "Team project" },
-    githubUrl: "https://github.com/hopeffy/akdeniz-cse-chatbot",
+    liveUrl: "https://chat.akdeniz.edu.tr",
     repoOwner: "hopeffy",
     caseStudy: "/projects/akdeniz-cse-chatbot",
   },

@@ -122,7 +122,7 @@ export function NoticesCase() {
   const c = COPY[locale];
   return (
     <>
-      <CaseHero title={c.title} lede={c.lede} focus={c.focus} repo="https://github.com/eyyupmelihyalcinkaya/death-tracking-bot" />
+      <CaseHero title={c.title} lede={c.lede} focus={c.focus} repo="https://github.com/eyyupmelihyalcinkaya/belediye-duyuru-takip" />
 
       <section className="section case-section" id="run">
         <SectionHead title={c.s1} variant={2} />

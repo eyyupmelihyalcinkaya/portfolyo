@@ -179,7 +179,7 @@ export function ChatbotCase() {
 
   return (
     <>
-      <CaseHero title={c.title} lede={c.lede} focus={c.focus as [string, string][]} repo="https://github.com/hopeffy/akdeniz-cse-chatbot" />
+      <CaseHero title={c.title} lede={c.lede} focus={c.focus as [string, string][]} live="https://chat.akdeniz.edu.tr" />
 
       <section className="section case-section">
         <SectionHead title={c.s1} variant={2} />

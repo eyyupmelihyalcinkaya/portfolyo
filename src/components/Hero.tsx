@@ -17,7 +17,7 @@ export function Hero() {
         <div className="hero__stand">
           <p className="label hero__place">{t.hero.place}</p>
           <h1 className="hero__name chalk-type">
-            Eyyüp Melih
+            Eyyüp Melih{" "}
             <br />
             <em>Yalçınkaya</em>
           </h1>
