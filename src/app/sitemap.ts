@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: abs(l, path),
         lastModified: now,
         changeFrequency: "monthly" as const,
-        priority: l === "tr" ? priority : priority - 0.1,
+        priority: l === "tr" ? priority : Math.round((priority - 0.1) * 10) / 10,
         alternates: { languages: { tr: abs("tr", path), en: abs("en", path), "x-default": abs("tr", path) } },
       })),
     ),
