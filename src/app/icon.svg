@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="182 238 520 520">
+  <!-- the M/Y mark on the site's slate ground; no chalk filter, it would blur at 16px -->
+  <rect x="182" y="238" width="520" height="520" rx="104" fill="#1a1b1d"/>
+  <g fill="#edeef0">
+    <polygon points="283,290 308,282 307,523 286,527"/>
+    <polygon points="574,290 596,282 598,520 576,524"/>
+    <polygon points="231,531 652,521 653,531 232,542"/>
+    <polygon points="287,297 306,282 447,458 428,474"/>
+    <polygon points="433,463 582,286 594,295 445,474"/>
+  </g>
+  <path d="M437 468 L437 670" stroke="#edeef0" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="437" cy="688" r="26" fill="#ff8a3d"/>
+</svg>
