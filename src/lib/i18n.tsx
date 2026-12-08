@@ -1,64 +1,27 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
 
 export type Locale = "tr" | "en";
 
-interface NavTranslations {
-  about: string;
-  projects: string;
-  contact: string;
-}
-
-interface HeroTranslations {
-  greeting: string;
-  title: string;
-  subtitle: string;
-  cta: string;
-}
-
-interface AboutStatsTranslations {
-  projects: string;
-  languages: string;
-  experience: string;
-}
-
-interface AboutTranslations {
-  title: string;
-  bio: string;
-  stats: AboutStatsTranslations;
-}
-
-interface ProjectsTranslations {
-  title: string;
-  all: string;
-  individual: string;
-  team: string;
-  viewGithub: string;
-  owner: string;
-  contributor: string;
-}
-
-interface ContactTranslations {
-  title: string;
-  subtitle: string;
-  email: string;
-  github: string;
-  linkedin: string;
-}
-
-interface FooterTranslations {
-  madeWith: string;
-  rights: string;
-}
-
 interface Translations {
-  nav: NavTranslations;
-  hero: HeroTranslations;
-  about: AboutTranslations;
-  projects: ProjectsTranslations;
-  contact: ContactTranslations;
-  footer: FooterTranslations;
+  nav: { about: string; projects: string; contact: string; theme: string; language: string };
+  hero: { role: string; focus: string; place: string; cta: string };
+  about: {
+    title: string;
+    bio: string[];
+    tools: string;
+  };
+  projects: {
+    title: string;
+    all: string;
+    individual: string;
+    team: string;
+    source: string;
+    stack: string;
+  };
+  contact: { title: string; email: string; github: string; linkedin: string };
+  footer: { built: string };
 }
 
 const translations: Record<Locale, Translations> = {
@@ -67,84 +30,72 @@ const translations: Record<Locale, Translations> = {
       about: "Hakkımda",
       projects: "Projeler",
       contact: "İletişim",
+      theme: "Temayı değiştir",
+      language: "Switch to English",
     },
     hero: {
-      greeting: "Merhaba, ben",
-      title: "Bilgisayar Mühendisi",
-      subtitle: "Yazılım geliştirme ve teknoloji tutkusuyla tam zamanlı öğrenen",
-      cta: "Projelerime Göz At",
+      role: "Bilgisayar Mühendisi",
+      focus: ".NET · Python · Docker",
+      place: "Erzincan, 2001",
+      cta: "Projeler",
     },
     about: {
       title: "Hakkımda",
-      bio: "2001 yılında Erzincan'da doğdum, büyüdüm, geliştim ve Bilgisayar Mühendisi oldum. Backend geliştirme, mikro servis mimarisi ve otomasyon sistemleri üzerine çalışıyorum. Açık kaynak dünyasına katkıda bulunmaktan ve yeni teknolojiler öğrenmekten keyif alıyorum.",
-      stats: {
-        projects: "Proje",
-        languages: "Teknoloji",
-        experience: "Yıl Deneyim",
-      },
+      bio: [
+        "Merhaba, ben Eyyüp Melih Yalçınkaya. 2001'de Erzincan'da dünyaya geldim.",
+        "Liseyi Erzincan Fen Lisesi'nde okudum, ardından Akdeniz Üniversitesi Bilgisayar Mühendisliği bölümünü bitirdim.",
+        "Şu ana kadar içinde bulunmaktan en çok keyif aldığım proje chat.akdeniz.edu.tr. Ekip arkadaşlarımla birlikte, Türkiye'de bir üniversitenin yerel yapay zekâ sunucusunda inference edilen ilk sohbet asistanını geliştirdik.",
+        "Çoğunlukla backend ve sistem optimizasyonu üzerine çalışıyorum, ama kendimi yapay zekâ ile deterministik sistemler arasındaki köprü olarak tanımlıyorum.",
+        "Beşiktaşlıyım; mizahla ve müzikle ilgileniyorum.",
+      ],
+      tools: "Projelerde kullandıklarım",
     },
     projects: {
       title: "Projeler",
-      all: "Tümü",
-      individual: "Bireysel",
-      team: "Takım",
-      viewGithub: "GitHub'da Görüntüle",
-      owner: "Sahip",
-      contributor: "Katkı Sağlayan",
+      all: "Hepsi",
+      individual: "Kendi",
+      team: "Ekip",
+      source: "GitHub",
+      stack: "Teknolojiler",
     },
-    contact: {
-      title: "İletişim",
-      subtitle: "Benimle iletişime geçmekten çekinmeyin",
-      email: "E-posta",
-      github: "GitHub",
-      linkedin: "LinkedIn",
-    },
-    footer: {
-      madeWith: "ile yapıldı",
-      rights: "Tüm hakları saklıdır.",
-    },
+    contact: { title: "İletişim", email: "E-posta", github: "GitHub", linkedin: "LinkedIn" },
+    footer: { built: "Next.js ile yazıldı" },
   },
   en: {
     nav: {
       about: "About",
       projects: "Projects",
       contact: "Contact",
+      theme: "Toggle theme",
+      language: "Türkçeye geç",
     },
     hero: {
-      greeting: "Hi, I'm",
-      title: "Computer Engineer",
-      subtitle: "Full-time learner with a passion for software development and technology",
-      cta: "View My Projects",
+      role: "Computer Engineer",
+      focus: ".NET · Python · Docker",
+      place: "Erzincan, 2001",
+      cta: "Projects",
     },
     about: {
-      title: "About Me",
-      bio: "Born in Erzincan in 2001, I grew up, developed myself, and became a Computer Engineer. I work on backend development, microservices architecture, and automation systems. I enjoy contributing to open source and learning new technologies.",
-      stats: {
-        projects: "Projects",
-        languages: "Technologies",
-        experience: "Years Exp.",
-      },
+      title: "About",
+      bio: [
+        "Hi, I'm Eyyüp Melih Yalçınkaya. I was born in Erzincan in 2001.",
+        "I went to Erzincan Science High School, then graduated in Computer Engineering from Akdeniz University.",
+        "The project I've enjoyed most so far is chat.akdeniz.edu.tr. Together with my teammates we built the first chat assistant in Turkey whose model runs on a university's own local AI server.",
+        "I mostly work on backend and system optimization, but I describe myself as a bridge between AI and deterministic systems.",
+        "I support Beşiktaş, and I'm into humour and music.",
+      ],
+      tools: "Used in these projects",
     },
     projects: {
       title: "Projects",
       all: "All",
-      individual: "Individual",
+      individual: "Mine",
       team: "Team",
-      viewGithub: "View on GitHub",
-      owner: "Owner",
-      contributor: "Contributor",
+      source: "GitHub",
+      stack: "Stack",
     },
-    contact: {
-      title: "Contact",
-      subtitle: "Feel free to reach out to me",
-      email: "Email",
-      github: "GitHub",
-      linkedin: "LinkedIn",
-    },
-    footer: {
-      madeWith: "made with",
-      rights: "All rights reserved.",
-    },
+    contact: { title: "Contact", email: "Email", github: "GitHub", linkedin: "LinkedIn" },
+    footer: { built: "Built with Next.js" },
   },
 };
 
@@ -163,6 +114,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const toggleLocale = useCallback(() => {
     setLocale((prev) => (prev === "tr" ? "en" : "tr"));
   }, []);
+
+  // Keep <html lang> in sync so text-transform and hyphenation follow the active language.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   return (
     <I18nContext.Provider value={{ locale, t, setLocale, toggleLocale }}>

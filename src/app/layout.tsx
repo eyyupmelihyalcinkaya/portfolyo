@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource/atkinson-hyperlegible-next/400.css";
+import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
+import "@fontsource/atkinson-hyperlegible-next/600.css";
+import "@fontsource/atkinson-hyperlegible-mono/400.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { I18nProvider } from "@/lib/i18n";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { ChalkDefs } from "@/components/ChalkDefs";
 
 export const metadata: Metadata = {
-  title: "Eyyup Melih Yalcinkaya | Portfolio",
-  description: "Computer Engineer - Portfolio",
+  title: "Eyyüp Melih Yalçınkaya",
+  description: "Bilgisayar mühendisi, Erzincan. .NET, Python ve Docker ile backend.",
 };
 
 export default function RootLayout({
@@ -26,11 +20,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+      <body>
+        <ChalkDefs />
         <ThemeProvider>
-          <I18nProvider>
-            {children}
-          </I18nProvider>
+          <I18nProvider>{children}</I18nProvider>
         </ThemeProvider>
       </body>
     </html>

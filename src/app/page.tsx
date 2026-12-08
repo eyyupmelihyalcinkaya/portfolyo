@@ -1,21 +1,23 @@
-"use client";
-
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { PlumbLine } from "@/components/PlumbLine";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <>
+      <PlumbLine />
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+      <main className="page">
+        <Hero />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
