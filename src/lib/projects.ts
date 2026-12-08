@@ -8,6 +8,8 @@ export interface Project {
   role: { tr: string; en: string };
   githubUrl: string;
   repoOwner: string;
+  /** Path of an in-site page that explains how the project works. */
+  caseStudy?: string;
 }
 
 export const projects: Project[] = [
@@ -37,6 +39,7 @@ export const projects: Project[] = [
     role: { tr: "Kendi projem", en: "My project" },
     githubUrl: "https://github.com/eyyupmelihyalcinkaya/docker-db-viewer",
     repoOwner: "eyyupmelihyalcinkaya",
+    caseStudy: "/projects/vaultpane",
   },
   {
     id: "public-transportation-management",
@@ -62,6 +65,7 @@ export const projects: Project[] = [
     role: { tr: "Kendi projem", en: "My project" },
     githubUrl: "https://github.com/eyyupmelihyalcinkaya/Public-Transportation-Management",
     repoOwner: "eyyupmelihyalcinkaya",
+    caseStudy: "/projects/public-transportation",
   },
   {
     id: "death-tracking-bot",
@@ -79,6 +83,7 @@ export const projects: Project[] = [
     role: { tr: "Kendi projem", en: "My project" },
     githubUrl: "https://github.com/eyyupmelihyalcinkaya/death-tracking-bot",
     repoOwner: "eyyupmelihyalcinkaya",
+    caseStudy: "/projects/vefat-takip",
   },
   {
     id: "akdeniz-cse-chatbot",
@@ -104,6 +109,7 @@ export const projects: Project[] = [
     role: { tr: "Ekip projesi", en: "Team project" },
     githubUrl: "https://github.com/hopeffy/akdeniz-cse-chatbot",
     repoOwner: "hopeffy",
+    caseStudy: "/projects/akdeniz-cse-chatbot",
   },
   {
     id: "traffic-cvd",
@@ -129,6 +135,7 @@ export const projects: Project[] = [
     role: { tr: "Ekip projesi", en: "Team project" },
     githubUrl: "https://github.com/Nedreksa/traffic-cvd",
     repoOwner: "Nedreksa",
+    caseStudy: "/projects/traffic-cvd",
   },
   {
     id: "automated-task-scheduler",
@@ -154,5 +161,6 @@ export const projects: Project[] = [
     role: { tr: "Ekip projesi", en: "Team project" },
     githubUrl: "https://github.com/abdullahsvnc/AutomatedTaskSchedular",
     repoOwner: "abdullahsvnc",
+    caseStudy: "/projects/task-scheduler",
   },
 ];

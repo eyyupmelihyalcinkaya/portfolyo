@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { projects, Project } from "@/lib/projects";
 import { useI18n } from "@/lib/i18n";
 import { SectionHead } from "./SectionHead";
@@ -9,7 +10,7 @@ import { ChalkRule } from "./ChalkRule";
 type Filter = "all" | "individual" | "team";
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
-  const { locale, t } = useI18n();
+  const { locale, t, href } = useI18n();
 
   return (
     <li className="project">
@@ -37,6 +38,13 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         </dd>
         <dt className="label label--dim">{t.projects.stack}</dt>
         <dd className="label">{project.technologies.join(" / ")}</dd>
+        {project.caseStudy && (
+          <dd>
+            <Link className="project__link project__link--case label" href={href(project.caseStudy)}>
+              {t.projects.caseStudy}
+            </Link>
+          </dd>
+        )}
         <dd>
           <a className="project__link label" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
             {t.projects.source} ↗

@@ -1,6 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
+import { createContext, useContext, useCallback, ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { basePath, localePath } from "./site";
 
 export type Locale = "tr" | "en";
 
@@ -19,6 +21,7 @@ interface Translations {
     team: string;
     source: string;
     stack: string;
+    caseStudy: string;
   };
   contact: { title: string; email: string; github: string; linkedin: string };
 }
@@ -56,6 +59,7 @@ const translations: Record<Locale, Translations> = {
       team: "Ekip",
       source: "GitHub",
       stack: "Teknolojiler",
+      caseStudy: "Nasıl çalışıyor",
     },
     contact: { title: "İletişim", email: "E-posta", github: "GitHub", linkedin: "LinkedIn" },
   },
@@ -91,6 +95,7 @@ const translations: Record<Locale, Translations> = {
       team: "Team",
       source: "GitHub",
       stack: "Stack",
+      caseStudy: "How it works",
     },
     contact: { title: "Contact", email: "Email", github: "GitHub", linkedin: "LinkedIn" },
   },
@@ -101,24 +106,33 @@ interface I18nContextType {
   t: Translations;
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
+  /** Maps a Turkish path ("/", "/#about", "/projects/x") to the current language. */
+  href: (path: string) => string;
 }
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("tr");
+/**
+ * The language comes from the URL: Turkish pages live at "/", English ones under "/en".
+ * Switching language navigates to the same page in the other language.
+ */
+export function I18nProvider({ children, locale }: { children: ReactNode; locale: Locale }) {
   const t = translations[locale];
-  const toggleLocale = useCallback(() => {
-    setLocale((prev) => (prev === "tr" ? "en" : "tr"));
-  }, []);
+  const router = useRouter();
+  const pathname = usePathname();
 
-  // Keep <html lang> in sync so text-transform and hyphenation follow the active language.
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return;
+      router.push(localePath(next, basePath(pathname ?? "/")) + window.location.hash);
+    },
+    [locale, pathname, router],
+  );
+  const toggleLocale = useCallback(() => setLocale(locale === "tr" ? "en" : "tr"), [locale, setLocale]);
+  const href = useCallback((path: string) => localePath(locale, path), [locale]);
 
   return (
-    <I18nContext.Provider value={{ locale, t, setLocale, toggleLocale }}>
+    <I18nContext.Provider value={{ locale, t, setLocale, toggleLocale, href }}>
       {children}
     </I18nContext.Provider>
   );

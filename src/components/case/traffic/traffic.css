@@ -1,0 +1,220 @@
+/* ---------- Traffic CVD case study ---------- */
+
+.cv__lampbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 16px 0 20px;
+}
+.cv__lampbar .tool__on,
+.ne__presets .tool__on {
+  color: var(--ember-ink);
+}
+.cv__views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.cv__view {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  border: 1.5px solid var(--chalk-faint);
+  border-radius: 12px;
+  padding: 14px 10px;
+  background: #3a3d42;
+}
+.cv__view figcaption {
+  color: #edeef0;
+}
+.cv__view--dalt,
+.cv__view--daltsim {
+  border-color: var(--ember);
+}
+.cv__scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+.cv__light {
+  width: 64px;
+  height: auto;
+}
+.cv__sign {
+  width: 58px;
+  height: auto;
+}
+.cv__light circle,
+.cv__sign circle,
+.cv__sign rect {
+  transition: fill 0.35s ease;
+}
+.cv__pixel {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px 32px;
+  align-items: start;
+}
+.cv__picker {
+  display: grid;
+  gap: 6px;
+}
+.cv__picker input {
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid var(--chalk-faint);
+  border-radius: 10px;
+  padding: 2px;
+  background: none;
+  cursor: pointer;
+}
+.cv__pixel dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+.cv__pixel dd {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cv__pixel code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.cv__chip {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid var(--chalk-faint);
+  flex: none;
+}
+.cv__chip--err {
+  background: repeating-linear-gradient(45deg, var(--chalk-faint) 0 4px, transparent 4px 8px);
+}
+@media (max-width: 860px) {
+  .cv__views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .cv__pixel,
+  .cv__pixel dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* light decision */
+.ld {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px 40px;
+  align-items: start;
+}
+.ld__inputs {
+  display: grid;
+  gap: 18px;
+}
+.ld__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ld__opt {
+  font: inherit;
+  font-size: 15px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--chalk-faint);
+  background: none;
+  color: var(--chalk);
+  cursor: pointer;
+}
+.ld__opt--on {
+  border-color: currentColor;
+  font-weight: 600;
+}
+.ld__opt--red.ld__opt--on,
+.ld__decided.ld__opt--red {
+  color: #e8262b;
+}
+.ld__opt--yellow.ld__opt--on,
+.ld__decided.ld__opt--yellow {
+  color: #d99a00;
+}
+.ld__opt--green.ld__opt--on,
+.ld__decided.ld__opt--green {
+  color: #1f9d4d;
+}
+.ld__out {
+  border: 1.5px solid var(--chalk-faint);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+.ld__decided {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+}
+.ld__out p {
+  margin: 4px 0 0;
+  color: var(--chalk-dim);
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .ld {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* smoothing */
+.sm__rows {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px 16px;
+  align-items: center;
+  margin: 14px 0;
+}
+.sm__cells {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 4px;
+}
+.sm__cell {
+  height: 30px;
+  border-radius: 4px;
+  border: 1.5px solid var(--chalk-faint);
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.sm__cell--on {
+  background: var(--chalk-dim);
+  border-color: var(--chalk-dim);
+}
+.sm__cell--out {
+  cursor: default;
+}
+.sm__cell--out.sm__cell--on {
+  background: var(--ember);
+  border-color: var(--ember);
+}
+@media (max-width: 640px) {
+  .sm__rows {
+    grid-template-columns: 1fr;
+  }
+  .sm__cells {
+    gap: 2px;
+  }
+}
