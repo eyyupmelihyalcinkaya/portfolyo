@@ -7,8 +7,8 @@ import { ChalkRule } from "../ChalkRule";
 export type Theory = { title: string; items: [string, string][] };
 
 const UI = {
-  tr: { back: "Projelere dön", repo: "Kaynak kod", theory: "Teorik arka plan", hint: "isteyene" },
-  en: { back: "Back to projects", repo: "Source code", theory: "Theory", hint: "if you're curious" },
+  tr: { back: "Projelere dön", repo: "Kaynak kod", live: "Canlı sistem", theory: "Teorik arka plan", hint: "isteyene" },
+  en: { back: "Back to projects", repo: "Source code", live: "Live system", theory: "Theory", hint: "if you're curious" },
 };
 
 /** Title block shared by every project page: back link, name, lede, jump links, repo link. */
@@ -17,11 +17,14 @@ export function CaseHero({
   lede,
   focus,
   repo,
+  live,
 }: {
   title: string;
   lede: string;
   focus: [string, string][];
-  repo: string;
+  /** Public repository; omit for private code and pass `live` instead. */
+  repo?: string;
+  live?: string;
 }) {
   const { locale, href } = useI18n();
   const ui = UI[locale];
@@ -42,8 +45,8 @@ export function CaseHero({
         ))}
       </ul>
       <p className="case-repo">
-        <a className="project__link label" href={repo} target="_blank" rel="noopener noreferrer">
-          {ui.repo} ↗
+        <a className="project__link label" href={repo ?? live} target="_blank" rel="noopener noreferrer">
+          {repo ? ui.repo : ui.live} ↗
         </a>
       </p>
     </header>

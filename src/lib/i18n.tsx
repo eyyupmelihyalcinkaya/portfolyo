@@ -20,6 +20,7 @@ interface Translations {
     individual: string;
     team: string;
     source: string;
+    live: string;
     stack: string;
     caseStudy: string;
   };
@@ -58,6 +59,7 @@ const translations: Record<Locale, Translations> = {
       individual: "Kendi",
       team: "Ekip",
       source: "GitHub",
+      live: "Canlı sistem",
       stack: "Teknolojiler",
       caseStudy: "Nasıl çalışıyor",
     },
@@ -94,6 +96,7 @@ const translations: Record<Locale, Translations> = {
       individual: "Mine",
       team: "Team",
       source: "GitHub",
+      live: "Live system",
       stack: "Stack",
       caseStudy: "How it works",
     },

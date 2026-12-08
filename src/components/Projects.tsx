@@ -19,7 +19,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       <div className="project__main">
         <h3 className="project__name">
           <span className="project__dot" aria-hidden="true" />
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+          <a href={project.githubUrl ?? project.liveUrl} target="_blank" rel="noopener noreferrer">
             {project.name}
           </a>
         </h3>
@@ -45,11 +45,20 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             </Link>
           </dd>
         )}
-        <dd>
-          <a className="project__link label" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-            {t.projects.source} ↗
-          </a>
-        </dd>
+        {project.githubUrl && (
+          <dd>
+            <a className="project__link label" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              {t.projects.source} ↗
+            </a>
+          </dd>
+        )}
+        {project.liveUrl && (
+          <dd>
+            <a className="project__link label" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {t.projects.live} ↗
+            </a>
+          </dd>
+        )}
       </dl>
 
       <ChalkRule className="project__rule" variant={index + 2} />

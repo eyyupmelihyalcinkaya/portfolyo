@@ -27,7 +27,7 @@ export function GET() {
     "",
     ...projects.map(
       (p) =>
-        `- [${p.name}](${p.caseStudy ? `${SITE_URL}/en${p.caseStudy}` : p.githubUrl}): ${p.description.en} Stack: ${p.technologies.join(", ")}. ${
+        `- [${p.name}](${p.caseStudy ? `${SITE_URL}/en${p.caseStudy}` : p.githubUrl ?? p.liveUrl}): ${p.description.en} Stack: ${p.technologies.join(", ")}.${p.liveUrl ? ` Live: ${p.liveUrl}.` : ""} ${
           p.category === "individual" ? "Own project." : `Team project (${p.repoOwner}).`
         }`,
     ),
