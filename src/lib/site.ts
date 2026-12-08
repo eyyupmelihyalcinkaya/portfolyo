@@ -1,8 +1,8 @@
 /**
  * One place for everything search engines and AI crawlers read about the site.
- * Set NEXT_PUBLIC_SITE_URL when the site moves to its own domain.
+ * NEXT_PUBLIC_SITE_URL overrides the domain (e.g. for a preview deployment).
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolyo-lake-psi.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://melihyalcinkaya.com").replace(/\/$/, "");
 
 export const PERSON = {
   name: "Eyyüp Melih Yalçınkaya",
