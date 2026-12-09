@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: now,
         changeFrequency: "monthly" as const,
         priority: l === "tr" ? priority : Math.round((priority - 0.1) * 10) / 10,
-        alternates: { languages: { tr: abs("tr", path), en: abs("en", path), "x-default": abs("tr", path) } },
+        alternates: { languages: { tr: abs("tr", path), en: abs("en", path), "x-default": abs("en", path) } },
       })),
     ),
     { url: `${SITE_URL}/llms.txt`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },

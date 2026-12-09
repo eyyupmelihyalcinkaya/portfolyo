@@ -233,7 +233,7 @@ export function basePath(pathname: string) {
   return pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
 }
 
-/** hreflang map for a page, given its Turkish path. */
+/** hreflang map for a page, given its Turkish path. x-default is English: visitors whose language matches neither get the English page. */
 export function languageAlternates(path: string) {
-  return { tr: localePath("tr", path), en: localePath("en", path), "x-default": localePath("tr", path) };
+  return { tr: localePath("tr", path), en: localePath("en", path), "x-default": localePath("en", path) };
 }
