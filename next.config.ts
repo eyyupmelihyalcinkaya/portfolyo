@@ -2,16 +2,22 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Every asset (fonts included) is self-hosted, so the policy only allows this origin.
-// Pages are prerendered, so per-request nonces aren't available: Next.js's inline
-// bootstrap scripts and the theme script need 'unsafe-inline'. Dev mode also needs eval.
+// Umami (src/components/Analytics.tsx) loads its script from Umami Cloud, or from the
+// host in NEXT_PUBLIC_UMAMI_SCRIPT_URL, and sends events to Umami Cloud's API gateway.
+const umamiScriptOrigin = new URL(process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? "https://cloud.umami.is/script.js").origin;
+const umamiOrigins = [...new Set([umamiScriptOrigin, "https://cloud.umami.is", "https://api-gateway.umami.dev"])].join(" ");
+
+// Fonts and the Vercel Analytics / Speed Insights scripts (/_vercel/*) are served from this
+// origin; Umami is the only third party. Pages are prerendered, so per-request nonces aren't
+// available: Next.js's inline bootstrap scripts and the theme script need 'unsafe-inline'.
+// Dev mode also needs eval, and Vercel Analytics loads its debug script from vercel-scripts.com.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${umamiOrigins}${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${umamiOrigins}${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -27,7 +27,7 @@ export function Hero() {
         <p className="label">{t.hero.focus}</p>
       </div>
 
-      <a href="#projects" className="hero__cta label">
+      <a href="#projects" className="hero__cta label" data-umami-event="hero-cta">
         <span className="hero__cta-thread" aria-hidden="true" />
         {t.hero.cta}
       </a>
