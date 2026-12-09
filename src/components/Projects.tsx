@@ -19,7 +19,13 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       <div className="project__main">
         <h3 className="project__name">
           <span className="project__dot" aria-hidden="true" />
-          <a href={project.githubUrl ?? project.liveUrl} target="_blank" rel="noopener noreferrer">
+          <a
+            href={project.githubUrl ?? project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="project-title"
+            data-umami-event-project={project.id}
+          >
             {project.name}
           </a>
         </h3>
@@ -40,21 +46,40 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         <dd className="label">{project.technologies.join(" / ")}</dd>
         {project.caseStudy && (
           <dd>
-            <Link className="project__link project__link--case label" href={href(project.caseStudy)}>
+            <Link
+              className="project__link project__link--case label"
+              href={href(project.caseStudy)}
+              data-umami-event="project-case-study"
+              data-umami-event-project={project.id}
+            >
               {t.projects.caseStudy}
             </Link>
           </dd>
         )}
         {project.githubUrl && (
           <dd>
-            <a className="project__link label" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              className="project__link label"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="project-source"
+              data-umami-event-project={project.id}
+            >
               {t.projects.source} ↗
             </a>
           </dd>
         )}
         {project.liveUrl && (
           <dd>
-            <a className="project__link label" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              className="project__link label"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="project-live"
+              data-umami-event-project={project.id}
+            >
               {t.projects.live} ↗
             </a>
           </dd>

@@ -7,6 +7,7 @@ import "../app/globals.css";
 import { ThemeProvider } from "./ThemeProvider";
 import { I18nProvider, Locale } from "@/lib/i18n";
 import { ChalkDefs } from "./ChalkDefs";
+import { Analytics } from "./Analytics";
 
 /** The <html> document shared by the Turkish and English root layouts. */
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
@@ -17,6 +18,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <ThemeProvider>
           <I18nProvider locale={locale}>{children}</I18nProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -25,7 +25,7 @@ function withSiteLink(text: string) {
   return (
     <>
       {text.slice(0, i)}
-      <a className="about__link" href={`https://${SITE}`} target="_blank" rel="noopener noreferrer">
+      <a className="about__link" href={`https://${SITE}`} target="_blank" rel="noopener noreferrer" data-umami-event="about-chatbot-live">
         {SITE}
       </a>
       {text.slice(i + SITE.length)}

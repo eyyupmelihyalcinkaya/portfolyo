@@ -17,19 +17,19 @@ export function Contact() {
       <ul className="contact__list">
         <li>
           <span className="label label--dim">{t.contact.email}</span>
-          <a className="contact__link" href={`mailto:${EMAIL}`}>
+          <a className="contact__link" href={`mailto:${EMAIL}`} data-umami-event="contact-email">
             {EMAIL}
           </a>
         </li>
         <li>
           <span className="label label--dim">{t.contact.github}</span>
-          <a className="contact__link" href={`https://github.com/${GITHUB}`} target="_blank" rel="noopener noreferrer">
+          <a className="contact__link" href={`https://github.com/${GITHUB}`} target="_blank" rel="noopener noreferrer" data-umami-event="contact-github">
             github.com/{GITHUB}
           </a>
         </li>
         <li>
           <span className="label label--dim">{t.contact.linkedin}</span>
-          <a className="contact__link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+          <a className="contact__link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" data-umami-event="contact-linkedin">
             linkedin.com/in/eyyüp-melih-yalçınkaya
           </a>
         </li>

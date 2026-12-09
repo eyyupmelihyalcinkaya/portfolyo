@@ -45,7 +45,14 @@ export function CaseHero({
         ))}
       </ul>
       <p className="case-repo">
-        <a className="project__link label" href={repo ?? live} target="_blank" rel="noopener noreferrer">
+        <a
+          className="project__link label"
+          href={repo ?? live}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event={repo ? "case-source" : "case-live"}
+          data-umami-event-project={title}
+        >
           {repo ? ui.repo : ui.live} ↗
         </a>
       </p>
